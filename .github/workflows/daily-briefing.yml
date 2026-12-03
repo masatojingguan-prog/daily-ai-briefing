@@ -49,7 +49,8 @@ jobs:
           fi
           # 直前の実行が終わった直後だと、API 上の結果（success）の反映が間に合わないことがあるので少し待つ
           sleep 20
-          since=$(TZ=Asia/Tokyo date +%Y-%m-%dT00:00:00+09:00)
+          # 6:00 より前の実行は上で何もせず success になるので、配信済みとして数えないよう 6:00 以降に限る
+          since=$(TZ=Asia/Tokyo date +%Y-%m-%dT06:00:00+09:00)
           n=$(gh run list -R "$GITHUB_REPOSITORY" -w daily-briefing.yml -s success \
                 --created ">=$since" --json displayTitle \
                 -q '[.[] | select(.displayTitle == "Daily AI Briefing")] | length')
